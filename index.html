@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Mi Chico 💫</title>
+
+  <style>
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      background: radial-gradient(circle at top, #001a4d, #000010);
+      color:#ffffff;
+      font-family: Arial, sans-serif;
+      text-align:center;
+      padding:20px;
+      overflow:hidden;
+    }
+
+    h1{
+      font-size:2.3rem;
+      margin:0;
+      text-shadow: 0 0 10px rgba(0,255,255,.4);
+    }
+
+    p{
+      font-size:1.1rem;
+      max-width:520px;
+      line-height:1.6;
+      margin-top:10px;
+      opacity:.95;
+    }
+
+    .card{
+      margin-top:18px;
+      background: rgba(0,0,0,.45);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius:16px;
+      padding:18px 18px;
+      max-width:520px;
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn{
+      margin-top:16px;
+      border:none;
+      padding:12px 18px;
+      border-radius:14px;
+      cursor:pointer;
+      font-size:1rem;
+      background: rgba(0,255,255,.16);
+      color:white;
+      transition:.2s;
+    }
+
+    .btn:hover{
+      transform: scale(1.04);
+      background: rgba(0,255,255,.25);
+    }
+
+    .footer{
+      margin-top:16px;
+      font-size:.9rem;
+      opacity:.8;
+    }
+
+    /* estrellas */
+    .star{
+      position:absolute;
+      width:2px;
+      height:2px;
+      background:white;
+      opacity:.8;
+      border-radius:50%;
+      animation: twinkle 2.5s infinite ease-in-out;
+    }
+
+    @keyframes twinkle{
+      0%,100%{ opacity:.2; transform: scale(1); }
+      50%{ opacity:1; transform: scale(1.7); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Te quiero muchísimo 💫</h1>
+
+  <div class="card">
+    <p>
+      Esto es para ti, porque eres alguien que me hace sentir bonito.
+      Gracias por existir, por tu forma de ser y por estar.
+      <br><br>
+      Te pienso más de lo que digo… y te quiero más de lo que imaginas 🤍
+    </p>
+
+    <button class="btn" onclick="mostrarMensaje()">Presiona aquí 👀</button>
+
+    <div class="footer" id="msg"></div>
+  </div>
+
+  <script>
+    // mensaje
+    function mostrarMensaje(){
+      document.getElementById("msg").innerHTML =
+        "Eres mi persona favorita. Te quiero, mi niño 💙✨";
+    }
+
+    // crear estrellas
+    for(let i=0; i<120; i++){
+      const star = document.createElement("div");
+      star.className = "star";
+      star.style.left = Math.random()*100 + "vw";
+      star.style.top = Math.random()*100 + "vh";
+      star.style.animationDelay = (Math.random()*3) + "s";
+      star.style.opacity = Math.random();
+      document.body.appendChild(star);
+    }
+  </script>
+
+</body>
+</html>
